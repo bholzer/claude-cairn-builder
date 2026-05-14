@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  app_spec.xml — Project specification for the autonomous-orchestrator harness.
+
+  Filled by /spec-author via Socratic Q&A. Amended by /spec-updater for
+  mid-run scope changes. Read by the `initializer` subagent to generate
+  feature_list.json, and by every `coder` invocation as the source of truth.
+
+  STRUCTURE
+  =========
+  The OUTER scaffold below — the set of top-level <sections> — is COMMON
+  to every project. The INNER content inside each section is
+  PROJECT-SPECIFIC: what nested tags appear under <technology_stack>, what
+  feature groupings appear under <core_features>, etc., depend on what
+  this particular project is.
+
+  Sections marked REQUIRED must be filled. Optional sections should be
+  dropped entirely when they don't apply — do NOT leave empty <stub/>
+  elements behind, since the initializer will generate noise tests for
+  anything present in the spec.
+
+  Add custom top-level sections for novel project needs (see "Custom
+  sections" near the end of this file).
+
+  CONVENTIONS
+  ===========
+  - Tag names: lowercase snake_case.
+  - Content style: short, declarative lines; bulleted lists fine
+    (one bullet per line, dash prefix). Avoid implementation details
+    (e.g., specific library APIs) — those are the coder's call.
+  - This is a *spec*, not a Q&A transcript: don't preserve operator
+    questions/answers literally; stitch them into clean structured prose.
+-->
+
+<project_specification>
+
+  <!-- REQUIRED. One short noun phrase. Example: "Claude.ai Clone - AI Chat Interface" -->
+  <project_name></project_name>
+
+  <!-- REQUIRED. 1-paragraph elevator pitch: what is it, who is it for, what's the core value. -->
+  <overview></overview>
+
+  <!-- REQUIRED. Primary persona(s) and what they need this to do. -->
+  <target_users></target_users>
+
+  <!--
+    REQUIRED for almost all projects. Tech stack and infra constraints.
+    Nested structure depends on the project shape — examples:
+
+      Web app:
+        <frontend>…framework, styling, state, routing, port…</frontend>
+        <backend>…runtime, framework, db, streaming protocol…</backend>
+        <communication>…REST, SSE, WebSockets, gRPC…</communication>
+
+      CLI tool:
+        <runtime>…language, version, target platforms…</runtime>
+        <distribution>…npm, brew, single-file binary…</distribution>
+        <dependencies>…allowed runtime deps…</dependencies>
+
+      Data pipeline:
+        <sources>…inputs and formats…</sources>
+        <processing>…engine, language, batch/stream…</processing>
+        <sinks>…outputs and downstream consumers…</sinks>
+        <orchestration>…scheduler, retry policy…</orchestration>
+
+      Mobile:
+        <platform>…iOS, Android, RN, Flutter…</platform>
+        <state_management>…</state_management>
+        <backend>…</backend>
+
+    Pick the shape that matches; don't shoehorn.
+  -->
+  <technology_stack>
+  </technology_stack>
+
+  <!--
+    Optional. Environment setup, pre-installed dependencies, API keys / secrets,
+    expected directory layout, anything the coder must know before writing code.
+    Drop entirely if there's nothing to declare.
+  -->
+  <prerequisites>
+  </prerequisites>
+
+  <!--
+    REQUIRED. The meat of the spec. Group features by area; each area is its
+    own nested element. Each feature is a short tag or descriptive line.
+    This drives the 200+ entries in feature_list.json.
+
+    Choose area groupings that fit the project. Examples:
+
+      Chat app:
+        <chat_interface>, <conversation_management>, <artifacts>,
+        <projects>, <model_selection>, <settings_preferences>, …
+
+      E-commerce:
+        <product_catalog>, <cart>, <checkout>, <accounts>,
+        <fulfillment>, <returns>, …
+
+      Internal dashboard:
+        <data_views>, <filters>, <export>, <alerts>, <admin>, …
+
+    Be exhaustive — the initializer will generate ~200 tests from this,
+    and missing features here mean missing coverage.
+  -->
+  <core_features>
+  </core_features>
+
+  <!--
+    Optional. Skip if no persistence. List tables/collections and key fields.
+    Example child shape:
+      <users>id, email, name, created_at, …</users>
+      <conversations>id, user_id, title, model, …</conversations>
+  -->
+  <data_model>
+  </data_model>
+
+  <!--
+    Optional. Skip if no API. Group endpoints by resource/feature. Example:
+      <authentication>POST /api/auth/login, POST /api/auth/logout, …</authentication>
+      <conversations>GET /api/conversations, POST /api/conversations, …</conversations>
+  -->
+  <api_endpoints>
+  </api_endpoints>
+
+  <!--
+    Optional. Skip if no user accounts. Auth provider(s), session lifetime,
+    role/permission model, password reset & MFA flows.
+  -->
+  <auth_and_sessions>
+  </auth_and_sessions>
+
+  <!--
+    Optional. Skip if no async work. Cron jobs, queues, scheduled tasks,
+    retry policy, where failures go.
+  -->
+  <background_work>
+  </background_work>
+
+  <!--
+    Optional. Skip if self-contained. Third-party APIs, webhooks (in/out),
+    OAuth providers, payment processors, analytics SDKs.
+  -->
+  <external_integrations>
+  </external_integrations>
+
+  <!--
+    Optional. Skip if not a UI app. Main structure, panels, modals,
+    responsive breakpoints, sidebar / header / footer composition.
+  -->
+  <ui_layout>
+  </ui_layout>
+
+  <!--
+    Optional. Skip if not a UI app. Colors, typography, component library,
+    animations, motion language, density.
+  -->
+  <design_system>
+  </design_system>
+
+  <!--
+    Optional but recommended. Critical user flows step-by-step.
+    Example child shape:
+      <message_flow>1. User types … 2. Click send … 3. …</message_flow>
+  -->
+  <key_interactions>
+  </key_interactions>
+
+  <!--
+    Recommended. Priority-ordered work breakdown. The initializer uses this
+    to order features in feature_list.json (fundamental features first).
+    Example child shape:
+      <step number="1">
+        <title>Setup project foundation</title>
+        <tasks>- Initialize server - Set up DB schema - …</tasks>
+      </step>
+  -->
+  <implementation_steps>
+  </implementation_steps>
+
+  <!--
+    Recommended. The quality bar. Quantitative where possible.
+    Example child shape:
+      <functionality>- All CRUD works - …</functionality>
+      <performance>- p99 < 200ms - …</performance>
+      <accessibility>- Lighthouse a11y > 95 - …</accessibility>
+  -->
+  <success_criteria>
+  </success_criteria>
+
+  <!--
+    Recommended. Explicit "don't build this" list. Saves the orchestrator
+    from scope creep. Anti-features, deferred items, hard "no" decisions.
+  -->
+  <out_of_scope>
+  </out_of_scope>
+
+  <!--
+    CUSTOM SECTIONS
+    ===============
+    Add new top-level sections below as needed. Use lowercase snake_case
+    tag names. Common additions:
+
+      <compliance>HIPAA, SOC2, GDPR, PCI requirements…</compliance>
+      <multi_tenancy>Tenant isolation model, billing scope…</multi_tenancy>
+      <ml_training_pipeline>Datasets, training loop, eval, deployment…</ml_training_pipeline>
+      <internationalization>Locales, RTL support, translation pipeline…</internationalization>
+      <observability>Logging, metrics, tracing, alerting, on-call…</observability>
+      <accessibility>Beyond the default — specific WCAG targets, screen-reader behaviors…</accessibility>
+
+    Add only sections that genuinely add coverage. Empty / aspirational
+    sections cost tokens and produce noise tests.
+  -->
+
+</project_specification>

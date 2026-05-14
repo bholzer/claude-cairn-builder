@@ -1,0 +1,8 @@
+{
+  "name": "cairn-builder",
+  "description": "A plugin for autonomously building over long sessions.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Brennan Holzer"
+  }
+}
